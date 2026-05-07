@@ -145,6 +145,112 @@
                 transform: translateY(0)
             }
         }
+        /* Mobile Responsiveness */
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+                padding: 10px;
+            }
+            .nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 5px;
+            }
+            .nav button {
+                margin: 0;
+                padding: 6px 10px;
+                font-size: 14px;
+            }
+            .page {
+                padding: 5px;
+            }
+            .card {
+                margin: 10px 5px;
+                padding: 10px;
+            }
+            .services {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .service-card {
+                padding: 8px;
+            }
+            .service-card img {
+                height: 120px;
+            }
+            .slider {
+                height: 200px;
+            }
+            .whatsapp {
+                padding: 10px;
+                font-size: 14px;
+            }
+            .footer {
+                padding: 10px;
+                font-size: 14px;
+            }
+            /* Contact section responsive */
+            #contact .card>div {
+                grid-template-columns: 1fr !important;
+                gap: 15px;
+            }
+            iframe {
+                height: 200px;
+            }
+        }
+        /* Instagram-like Gallery Styles */
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            padding: 10px;
+        }
+        
+        .gallery img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+        }
+        
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
     </style>
 </head>
 
@@ -158,6 +264,7 @@
         <div class="nav">
             <button onclick="showPage('home')">Home</button>
             <button onclick="showPage('services')">Services</button>
+            <button onclick="showPage('gallery')">Gallery</button>
             <button onclick="showPage('booking')">Booking</button>
             <button onclick="showPage('contact')">Contact</button>
             <button onclick="showPage('history')">History</button>
@@ -183,6 +290,14 @@
         <div class="card">
             <h2>Our Services</h2>
             <div class="services" id="servicesList"></div>
+        </div>
+    </div>
+
+    <!-- GALLERY -->
+    <div id="gallery" class="page hidden">
+        <div class="card">
+            <h2>Our Gallery</h2>
+            <div class="gallery" id="galleryGrid"></div>
         </div>
     </div>
 
@@ -280,6 +395,12 @@
         <button onclick="closePopup()">OK</button>
     </div>
 
+    <!-- Modal for Gallery -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img id="modalImg" src="">
+    </div>
+
     <a class="whatsapp" href="https://wa.me/233245261459" target="_blank">WhatsApp</a>
     <div class="footer"><b>© 2026 GROUP_8 Unisex Saloon</b></div>
 
@@ -340,6 +461,22 @@
             desc: 'Cleansing, masks, or acne control ✨'
         }];
 
+        let galleryImages = [
+            'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9',
+            'https://images.unsplash.com/photo-1503951914875-452162b0f3f1',
+            'https://images.unsplash.com/photo-1487412912498-0447578fcca8',
+            'Screenshot 2026-04-12 120043.png',
+            'Screenshot 2026-04-12 124439.png',
+            'Screenshot 2026-04-12 124135.png',
+            'Screenshot 2026-04-12 125754.png',
+            'Screenshot 2026-04-12 120549.png',
+            'Screenshot 2026-04-12 132234.png',
+            'Screenshot 2026-04-12 131842.png',
+            'Screenshot 2026-04-12 131003.png',
+            'Screenshot 2026-04-12 130047.png',
+            'Screenshot 2026-04-12 130456.png'
+        ];
+
         let bookings = [];
         let reviews = [];
 
@@ -387,6 +524,23 @@
                 select.innerHTML += `<option>${s.name} - GHS ${s.price}</option>`;
                 admin.innerHTML += `<p>${s.name} GHS ${s.price} <button onclick='removeService(${i})'>Remove</button></p>`;
             });
+        }
+
+        function renderGallery() {
+            let grid = document.getElementById('galleryGrid');
+            grid.innerHTML = '';
+            galleryImages.forEach(img => {
+                grid.innerHTML += `<img src='${img}' onclick='openModal("${img}")'>`;
+            });
+        }
+
+        function openModal(src) {
+            document.getElementById('modalImg').src = src;
+            document.getElementById('imageModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
         }
 
         function addService() {
@@ -473,6 +627,7 @@
         }
 
         renderServices();
+        renderGallery();
         showSlides();
     </script>
 
